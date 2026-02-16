@@ -1,0 +1,13 @@
+FROM python:3.9-slim
+
+# Создаем непривилегированного пользователя
+RUN useradd -m -s /bin/bash sandbox
+
+# Устанавливаем ограничения
+RUN echo "sandbox hard nproc 20" >> /etc/security/limits.conf
+RUN echo "sandbox soft nproc 20" >> /etc/security/limits.conf
+
+USER sandbox
+WORKDIR /home/sandbox
+
+CMD ["python"]

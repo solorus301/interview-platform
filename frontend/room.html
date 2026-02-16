@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Platform - Комната {{ room_id }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.34.1/min/vs/editor/editor.main.min.css">
+</head>
+
+<body>
+    <div class="room-container">
+        <div class="sidebar">
+            <div class="room-info">
+                <h2>Комната: <span id="roomId">{{ room_id }}</span></h2>
+                <button onclick="copyRoomId()" class="btn-small">📋 Копировать ссылку</button>
+            </div>
+
+            <div class="users-panel">
+                <h3>Участники:</h3>
+                <ul id="usersList"></ul>
+            </div>
+
+            <div class="language-selector">
+                <label for="roomLanguage">Язык:</label>
+                <select id="roomLanguage" onchange="changeLanguage()">
+                    <option value="python">Python</option>
+                    <option value="javascript">JavaScript</option>
+                </select>
+            </div>
+
+            <div class="output-panel">
+                <h3>Результат выполнения:</h3>
+                <pre id="output"></pre>
+                <button onclick="runCode()" class="btn-run">🚀 Запустить код</button>
+            </div>
+        </div>
+
+        <div class="editor-container">
+            <div id="editor"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.34.1/min/vs/loader.min.js"></script>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="/static/js/room.js"></script>
+</body>
+
+</html>

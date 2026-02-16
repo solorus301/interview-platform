@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Platform - Создание комнаты</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎯 Платформа для собеседований</h1>
+
+        <div class="create-room">
+            <h2>Создать новую комнату</h2>
+
+            <div class="form-group">
+                <label for="language">Язык программирования:</label>
+                <select id="language">
+                    <option value="python">Python</option>
+                    <option value="javascript">JavaScript</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Ваше имя:</label>
+                <input type="text" id="username" placeholder="Интервьюер" value="Интервьюер">
+            </div>
+
+            <button onclick="createRoom()" class="btn-primary">Создать комнату</button>
+        </div>
+
+        <div class="join-room">
+            <h2>Или присоединиться к существующей</h2>
+
+            <div class="form-group">
+                <label for="roomId">ID комнаты:</label>
+                <input type="text" id="roomId" placeholder="Например: abc123">
+            </div>
+
+            <div class="form-group">
+                <label for="joinUsername">Ваше имя:</label>
+                <input type="text" id="joinUsername" placeholder="Кандидат" value="Кандидат">
+            </div>
+
+            <button onclick="joinRoom()" class="btn-secondary">Присоединиться</button>
+        </div>
+    </div>
+
+    <script>
+        async function createRoom() {
+            const language = document.getElementById('language').value;
+            const username = document.getElementById('username').value;
+
+            try {
+                const response = await fetch('/api/rooms', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ language })
+                });
+
+                const room = await response.json();
+                window.location.href = `/room/${room.id}?username=${encodeURIComponent(username)}`;
+            } catch (error) {
+                alert('Ошибка при создании комнаты: ' + error.message);
+            }
+        }
+
+        function joinRoom() {
+            const roomId = document.getElementById('roomId').value.trim();
+            const username = document.getElementById('joinUsername').value;
+
+            if (!roomId) {
+                alert('Введите ID комнаты');
+                return;
+            }
+
+            window.location.href = `/room/${roomId}?username=${encodeURIComponent(username)}`;
+        }
+    </script>
+</body>
+
+</html>
